@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>合居 HeJu</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ========== 桌面端侧边栏 ========== -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          合居
+          <span>HeJu · 我们的生活空间</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-item active" data-tab="finance">
+          <span class="nav-icon">💰</span>
+          <span>记账</span>
+        </div>
+        <div class="sidebar-nav-item" data-tab="calendar">
+          <span class="nav-icon">📅</span>
+          <span>日程</span>
+        </div>
+        <div class="sidebar-nav-item" data-tab="daily">
+          <span class="nav-icon">💬</span>
+          <span>每日一题</span>
+        </div>
+        <div class="sidebar-nav-item" data-tab="parents">
+          <span class="nav-icon">👴</span>
+          <span>父母</span>
+        </div>
+        <div class="sidebar-nav-item" data-tab="settings">
+          <span class="nav-icon">⚙️</span>
+          <span>设置</span>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ========== 内容区 ========== -->
+    <main class="content">
+      <!-- 记账 -->
+      <section id="finance-section" class="content-section active"></section>
+      <!-- 日历 -->
+      <section id="calendar-section" class="content-section"></section>
+      <!-- 每日一题 -->
+      <section id="daily-section" class="content-section"></section>
+      <!-- 父母 -->
+      <section id="parents-section" class="content-section"></section>
+      <!-- 设置 -->
+      <section id="settings-section" class="content-section"></section>
+    </main>
+
+    <!-- ========== 移动端底部 Tab ========== -->
+    <nav class="mobile-tabs">
+      <div class="mobile-tabs-inner">
+        <div class="mobile-tab-item active" data-tab="finance">
+          <span class="tab-icon">💰</span>
+          <span>记账</span>
+        </div>
+        <div class="mobile-tab-item" data-tab="calendar">
+          <span class="tab-icon">📅</span>
+          <span>日程</span>
+        </div>
+        <div class="mobile-tab-item" data-tab="daily">
+          <span class="tab-icon">💬</span>
+          <span>每日一题</span>
+        </div>
+        <div class="mobile-tab-item" data-tab="parents">
+          <span class="tab-icon">👴</span>
+          <span>父母</span>
+        </div>
+        <div class="mobile-tab-item" data-tab="settings">
+          <span class="tab-icon">⚙️</span>
+          <span>设置</span>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ========== 引导弹窗 ========== -->
+  <div class="modal-overlay onboarding-modal" id="onboarding-modal">
+    <div class="modal" style="text-align:center">
+      <div class="onboarding-title">欢迎来到合居 👋</div>
+      <div class="onboarding-subtitle">先设置一下你们的信息吧</div>
+      <form id="onboarding-form" class="onboarding-form">
+        <div class="form-group" style="text-align:left">
+          <label class="form-label">我的昵称</label>
+          <input type="text" class="form-input" id="onboarding-user1" placeholder="我" maxlength="10">
+        </div>
+        <div class="form-group" style="text-align:left">
+          <label class="form-label">TA 的昵称</label>
+          <input type="text" class="form-input" id="onboarding-user2" placeholder="TA" maxlength="10">
+        </div>
+        <div class="form-group" style="text-align:left">
+          <label class="form-label">我们在一起的日子</label>
+          <input type="date" class="form-input" id="onboarding-date">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px">开始使用</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== JS 按顺序加载 ========== -->
+  <script src="js/storage.js"></script>
+  <script src="js/modules/finance.js"></script>
+  <script src="js/modules/calendar.js"></script>
+  <script src="js/modules/daily-questions.js"></script>
+  <script src="js/modules/daily.js"></script>
+  <script src="js/modules/parents.js"></script>
+  <script src="js/app.js"></script>
+  <!-- 测试数据（体验用，正式上线删除） -->
+  <script src="js/testdata.js"></script>
+</body>
+</html>
